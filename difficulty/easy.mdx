@@ -1,0 +1,231 @@
+---
+title: 'Easy HTB Machines'
+description: 'Collection of easy difficulty Hack The Box machine writeups - perfect for beginners'
+icon: 'star'
+---
+
+# Easy HTB Machines
+
+Easy machines are perfect for beginners starting their penetration testing journey. These machines typically have straightforward vulnerabilities and clear attack paths.
+
+## Recent Easy Machine Writeups
+
+<CardGroup cols={2}>
+<Card title="Lame - 10.10.10.3" icon="target" href="/writeups/lame">
+  SMB exploitation and Metasploit basics
+</Card>
+
+<Card title="Blue - 10.10.10.40" icon="target" href="/writeups/blue">
+  EternalBlue MS17-010 exploitation
+</Card>
+
+<Card title="Legacy - 10.10.10.4" icon="target" href="/writeups/legacy">
+  SMB authentication bypass and NetBIOS
+</Card>
+
+<Card title="Bashed - 10.10.10.68" icon="target" href="/writeups/bashed">
+  Web application testing and dev shells
+</Card>
+</CardGroup>
+
+## Common Easy Vulnerabilities
+
+<AccordionGroup>
+<Accordion title="SMB/NetBIOS">
+- Null sessions
+- Default credentials
+- Outdated protocols
+- SMB exploitation
+</Accordion>
+
+<Accordion title="Web Applications">
+- Directory traversal
+- File upload vulnerabilities
+- Command injection
+- SQL injection
+</Accordion>
+
+<Accordion title="Service Misconfigurations">
+- Default configurations
+- Weak passwords
+- Unnecessary services
+- Open shares
+</Accordion>
+
+<Accordion title="Known Exploits">
+- EternalBlue (MS17-010)
+- BlueKeep (CVE-2019-0708)
+- Heartbleed (CVE-2014-0160)
+- Shellshock (CVE-2014-6271)
+</Accordion>
+</AccordionGroup>
+
+## Learning Path for Beginners
+
+<Steps>
+<Step title="Start with Enumeration">
+  Learn basic network scanning and service identification
+  ```bash
+  nmap -sV -sC target-ip
+  nmap -p- target-ip
+  whatweb target-ip
+  ```
+</Step>
+
+<Step title="Practice Manual Exploitation">
+  Understand vulnerabilities before using automated tools
+  ```bash
+  # Manual SQL injection testing
+  ' OR 1=1--
+  ' UNION SELECT null,null--
+  
+  # Directory traversal
+  ../../../etc/passwd
+  ```
+</Step>
+
+<Step title="Use Metasploit Framework">
+  Learn to use Metasploit for exploitation
+  ```bash
+  msfconsole
+  search eternalblue
+  use exploit/windows/smb/ms17_010_eternalblue
+  ```
+</Step>
+
+<Step title="Document Your Process">
+  Keep detailed notes of your methodology and findings
+  ```bash
+  # Screenshot important findings
+  # Save command outputs
+  # Record successful exploitation steps
+  ```
+</Step>
+</Steps>
+
+## Essential Tools for Easy Machines
+
+<CardGroup cols={3}>
+<Card title="Network Scanning" icon="search">
+```bash
+nmap - Network mapper
+masscan - Fast port scanner
+unicornscan - UDP scanner
+```
+</Card>
+
+<Card title="Web Testing" icon="globe">
+```bash
+gobuster - Directory enumeration
+nikto - Web vulnerability scanner
+whatweb - Web technology identifier
+```
+</Card>
+
+<Card title="Exploitation" icon="zap">
+```bash
+metasploit - Exploitation framework
+searchsploit - Exploit database
+sqlmap - SQL injection tool
+```
+</Card>
+</CardGroup>
+
+## Common Attack Patterns
+
+### SMB Enumeration and Exploitation
+
+```bash
+# Basic SMB enumeration
+enum4linux -a target-ip
+smbclient -L //target-ip -N
+rpcclient -U "" target-ip
+
+# SMB exploitation
+searchsploit smb
+use exploit/windows/smb/ms08_067_netapi
+```
+
+### Web Application Testing
+
+```bash
+# Directory enumeration
+gobuster dir -u http://target-ip -w /usr/share/wordlists/dirb/common.txt
+
+# Manual testing for vulnerabilities
+# Test for SQL injection, XSS, file upload
+# Check for admin panels and backup files
+```
+
+### Service Enumeration
+
+```bash
+# Common service checks
+nmap -sV -sC target-ip
+nc -nv target-ip 21
+nc -nv target-ip 25
+nc -nv target-ip 110
+```
+
+## Tips for Success
+
+<Info>
+**Start Simple:** Don't overcomplicate easy machines. Look for obvious vulnerabilities first.
+</Info>
+
+<Tip>
+**Take Notes:** Document every step, including failed attempts. This helps with learning and future reference.
+</Tip>
+
+<Warning>
+**Check for Multiple Vulnerabilities:** Easy machines often have multiple paths to exploitation.
+</Warning>
+
+<Check>
+**Verify Your Shell:** Always confirm you have the right user shell and check for privilege escalation opportunities.
+</Check>
+
+## Recommended Learning Order
+
+1. **Lame** - Basic SMB enumeration and exploitation
+2. **Blue** - EternalBlue vulnerability
+3. **Legacy** - SMB authentication issues
+4. **Bashed** - Web application testing
+5. **Shocker** - CGI shellshock exploitation
+6. **Beep** - Multiple service enumeration
+7. **Popcorn** - File upload vulnerabilities
+8. **Cronos** - DNS and web exploitation
+
+## Statistics and Progress
+
+<AccordionGroup>
+<Accordion title="Easy Machines Completed">
+- Lame ✅
+- Blue ✅
+- Legacy ✅
+- Bashed ✅
+- Shocker ✅
+- Beep ✅
+- Popcorn ✅
+- Cronos ✅
+</Accordion>
+
+<Accordion title="Average Completion Time">
+- Lame: 15-30 minutes
+- Blue: 20-45 minutes
+- Legacy: 15-30 minutes
+- Bashed: 30-60 minutes
+- Shocker: 20-40 minutes
+</Accordion>
+</AccordionGroup>
+
+---
+
+**Getting Started:**
+- Start with the most recent easy machines
+- Focus on understanding the methodology
+- Don't rush - take time to learn each step
+- Join the HTB community for hints and discussions
+- Practice regularly to build your skills
+
+**Next Steps:** Once comfortable with easy machines, move on to medium difficulty machines which require more complex thinking and multiple exploitation steps.

@@ -1,0 +1,384 @@
+---
+title: 'Medium HTB Machines'
+description: 'Collection of medium difficulty Hack The Box machine writeups - intermediate challenges'
+icon: 'star'
+---
+
+# Medium HTB Machines
+
+Medium machines present intermediate challenges that require combining multiple techniques and deeper analysis. These machines often have layered security and require creative thinking.
+
+## Recent Medium Machine Writeups
+
+<CardGroup cols={2}>
+<Card title="Buff - 10.10.10.198" icon="target" href="/writeups/buff">
+  Gym management system with buffer overflow
+</Card>
+
+<Card title="Optimum - 10.10.10.8" icon="target" href="/writeups/optimum">
+  HTTPFileServer vulnerability exploitation
+</Card>
+
+<Card title="Arctic - 10.10.10.11" icon="target" href="/writeups/arctic">
+  ColdFusion server exploitation
+</Card>
+
+<Card title="Writeup - 10.10.10.138" icon="target" href="/writeups/writeup">
+  Web application with DoS protection bypass
+</Card>
+</CardGroup>
+
+## Characteristics of Medium Machines
+
+<AccordionGroup>
+<Accordion title="Multiple Attack Vectors">
+- Several potential entry points
+- Requires choosing the most efficient path
+- May involve service chaining
+- Often has rabbit holes to avoid
+</Accordion>
+
+<Accordion title="Layered Security">
+- Initial exploitation followed by privilege escalation
+- Multiple users or service accounts
+- Requires lateral movement techniques
+- Defense mechanisms to bypass
+</Accordion>
+
+<Accordion title="Custom Applications">
+- Proprietary or custom software
+- Requires source code analysis
+- Logic flaws and business logic bypasses
+- Custom exploitation techniques
+</Accordion>
+
+<Accordion title="Advanced Enumeration">
+- Deep service enumeration required
+- Hidden functionality discovery
+- API endpoint analysis
+- Source code review
+</Accordion>
+</AccordionGroup>
+
+## Common Medium Techniques
+
+### Advanced Enumeration
+
+<Steps>
+<Step title="Deep Service Analysis">
+  Go beyond basic nmap scanning
+  ```bash
+  # Full TCP scan with service detection
+  nmap -p- -sV -sC -oA full-scan target-ip
+  
+  # UDP scanning
+  nmap -sU --top-ports 1000 target-ip
+  
+  # Script scanning
+  nmap --script "default and safe" target-ip
+  ```
+</Step>
+
+<Step title="Web Application Deep Dive">
+  Comprehensive web testing
+  ```bash
+  # Multiple wordlists
+  gobuster dir -u http://target -w /usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt
+  
+  # Parameter fuzzing
+  ffuf -w /usr/share/wordlists/dirb/common.txt -u http://target/FUZZ
+  
+  # API endpoint discovery
+  feroxbuster -u http://target -x json,xml,txt,php
+  ```
+</Step>
+
+<Step title="Source Code Analysis">
+  When source code is available
+  ```bash
+  # Static analysis
+  grep -r "password" source/
+  find . -name "*.php" -exec grep -l "system" {} \;
+  
+  # Configuration files
+  find . -name "*.config" -o -name "*.ini" -o -name "*.xml"
+  ```
+</Step>
+</Steps>
+
+### Exploitation Techniques
+
+<CardGroup cols={2}>
+<Card title="Buffer Overflows" icon="memory-stick">
+```bash
+# Custom buffer overflow
+# Find exact offset
+# Reliable shellcode
+# Bad character analysis
+```
+</Card>
+
+<Card title="Web Exploits" icon="globe">
+```bash
+# Advanced SQL injection
+# NoSQL injection
+# Server-side template injection
+# Deserialization attacks
+```
+</Card>
+
+<Card title="Service Exploits" icon="cog">
+```bash
+# Custom service protocols
+# Buffer overflows in services
+# Authentication bypass
+# Logic flaws
+```
+</Card>
+
+<Card title="Client-Side Attacks" icon="user">
+```bash
+# File format vulnerabilities
+# Office document macros
+# PDF exploits
+# Image processing bugs
+```
+</Card>
+</CardGroup>
+
+## Advanced Methodology
+
+### Information Gathering
+
+```bash
+# Comprehensive reconnaissance
+whatweb -a 3 target-ip
+dirb http://target-ip /usr/share/wordlists/dirb/big.txt
+nikto -h http://target-ip -Tuning 123456789
+
+# Service-specific enumeration
+enum4linux -a target-ip
+smtp-user-enum -M VRFY -U /usr/share/wordlists/metasploit/unix_users.txt -t target-ip
+```
+
+### Vulnerability Analysis
+
+<AccordionGroup>
+<Accordion title="Custom Application Testing">
+```bash
+# Input validation testing
+# Authentication mechanism analysis
+# Session management review
+# Authorization bypass attempts
+# Business logic flaw identification
+```
+</Accordion>
+
+<Accordion title="Advanced Web Testing">
+```bash
+# Parameter pollution
+# HTTP method testing
+# Header injection
+# Cookie manipulation
+# Rate limiting bypass
+```
+</Accordion>
+
+<Accordion title="Binary Analysis">
+```bash
+# Static analysis
+gdb ./binary
+objdump -d binary
+strings binary
+
+# Dynamic analysis
+ltrace ./binary
+strace ./binary
+```
+</Accordion>
+</AccordionGroup>
+
+## Common Medium Vulnerabilities
+
+<Steps>
+<Step title="Authentication Bypass">
+  Advanced authentication attacks
+  ```bash
+  # JWT token manipulation
+  # OAuth misconfigurations
+  # SAML bypass
+  # Multi-factor authentication bypass
+  ```
+</Step>
+
+<Step title="Authorization Flaws">
+  Access control issues
+  ```bash
+  # IDOR (Insecure Direct Object References)
+  # Horizontal privilege escalation
+  # Vertical privilege escalation
+  # Function-level access control
+  ```
+</Step>
+
+<Step title="Advanced Injection">
+  Complex injection scenarios
+  ```bash
+  # Second-order SQL injection
+  # Out-of-band SQL injection
+  # LDAP injection
+  # XPath injection
+  ```
+</Step>
+
+<Step title="Logic Flaws">
+  Business logic vulnerabilities
+  ```bash
+  # Price manipulation
+  # Coupon/promo code bypass
+  # Workflow bypass
+  # Race conditions
+  ```
+</Step>
+</Steps>
+
+## Privilege Escalation Techniques
+
+### Linux Privilege Escalation
+
+```bash
+# Advanced enumeration
+pspy64 -pf -i 1000  # Process monitoring
+linpeas.sh          # Comprehensive enumeration
+
+# Custom exploits
+# Kernel exploits
+# SUID binary chaining
+# Service exploitation
+```
+
+### Windows Privilege Escalation
+
+```powershell
+# Advanced Windows enumeration
+winPEAS.exe         # Windows enumeration
+PowerUp.ps1         # PowerShell checks
+
+# Custom Windows exploits
+# Service exploitation
+# Registry manipulation
+# Token impersonation
+```
+
+## Tools for Medium Machines
+
+<CardGroup cols={3}>
+<Card title="Advanced Scanning" icon="search">
+```bash
+nmap --script vuln  # Vulnerability scripts
+masscan --rate 1000 # Fast scanning
+spiderfoot -m sfp_target
+```
+</Card>
+
+<Card title="Web Advanced" icon="globe">
+```bash
+burpsuite           # Professional testing
+wfuzz -c --hc 404   # Advanced fuzzing
+sqlmap --risk 3 --level 5
+```
+</Card>
+
+<Card title="Binary Analysis" icon="memory-stick">
+```bash
+gdb-peda            # Enhanced debugger
+radare2             # Binary analysis
+ghidra              # Reverse engineering
+```
+</Card>
+</CardGroup>
+
+## Challenging Aspects
+
+<Warning>
+**Rabbit Holes:** Medium machines often include misleading information and dead ends designed to waste time.
+</Warning>
+
+<Tip>
+**Multiple Paths:** There may be several ways to exploit the machine - choose the most efficient approach.
+</Tip>
+
+<Info>
+**Custom Applications:** Expect to encounter proprietary software requiring custom exploitation techniques.
+</Info>
+
+<Check>
+**Layered Security:** Be prepared for multiple exploitation phases and privilege escalation steps.
+</Check>
+
+## Practice Recommendations
+
+### Learning Order
+
+1. **Buff** - Buffer overflow with custom application
+2. **Optimum** - HTTPFileServer exploitation
+3. **Arctic** - ColdFusion server vulnerabilities
+4. **Writeup** - Web application with protections
+5. **Jar** - Custom protocol exploitation
+6. **Admirer** - Web application with database access
+7. **Tabby** - Tomcat and file upload vulnerabilities
+8. **OpenAdmin** - OpenNetAdmin exploitation
+
+### Skills to Develop
+
+<AccordionGroup>
+<Accordion title="Technical Skills">
+- Custom exploit development
+- Source code analysis
+- Advanced web application testing
+- Binary reverse engineering
+- Protocol analysis
+</Accordion>
+
+<Accordion title="Methodology Skills">
+- Systematic enumeration
+- Vulnerability chaining
+- Lateral movement techniques
+- Advanced privilege escalation
+- Evidence documentation
+</Accordion>
+</AccordionGroup>
+
+## Statistics and Progress
+
+<AccordionGroup>
+<Accordion title="Medium Machines Completed">
+- Buff ✅
+- Optimum ✅
+- Arctic ✅
+- Writeup ✅
+- Jar ✅
+- Admirer ✅
+- Tabby ✅
+- OpenAdmin ✅
+</Accordion>
+
+<Accordion title="Average Completion Time">
+- Buff: 45-90 minutes
+- Optimum: 30-60 minutes
+- Arctic: 60-120 minutes
+- Writeup: 45-75 minutes
+- Jar: 60-90 minutes
+</Accordion>
+</AccordionGroup>
+
+---
+
+**Approach:**
+- Take systematic approach to enumeration
+- Look for multiple attack vectors
+- Don't get discouraged by rabbit holes
+- Practice custom exploit development
+- Build comprehensive methodology
+
+**Next Steps:** After mastering medium machines, challenge yourself with hard difficulty machines that require advanced techniques and creative problem-solving.

@@ -1,0 +1,255 @@
+---
+title: 'Comment System Setup'
+description: 'How to add comment functionality to your HTB writeup website'
+icon: 'message-circle'
+---
+
+# Comment System Setup
+
+This guide explains how to add comment functionality to your HTB writeup website using various third-party services.
+
+## Recommended Comment Solutions
+
+### 1. Giscus (GitHub Discussions)
+
+**Giscus** uses GitHub Discussions as a comment system, which is perfect for technical content like HTB writeups.
+
+<Steps>
+<Step title="Install Giscus GitHub App">
+1. Go to [https://giscus.app](https://giscus.app)
+2. Click "Get started" 
+3. Install the Giscus app on your repository
+4. Configure the repository settings
+</Step>
+
+<Step title="Configure Giscus">
+```javascript
+// Add this to your page where you want comments
+<script src="https://giscus.app/client.js"
+        data-repo="your-username/htb-writeups"
+        data-repo-id="your-repo-id"
+        data-category="General"
+        data-category-id="your-category-id"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        crossorigin="anonymous"
+        async>
+</script>
+```
+</Step>
+
+<Step title="Customize Appearance">
+```css
+/* Custom CSS for Giscus comments */
+.giscus-frame {
+  width: 100%;
+  min-height: 400px;
+}
+
+.giscus {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e1e4e8;
+}
+```
+</Step>
+</Steps>
+
+### 2. Disqus
+
+**Disqus** is a popular comment system with good moderation features.
+
+<AccordionGroup>
+<Accordion title="Setup Instructions">
+1. Create account at [disqus.com](https://disqus.com)
+2. Add your site information
+3. Get your unique Disqus shortname
+4. Add the embed code to your pages
+</Accordion>
+
+<Accordion title="Embed Code">
+```html
+<div id="disqus_thread"></div>
+<script>
+var disqus_config = function () {
+this.page.url = PAGE_URL;
+this.page.identifier = PAGE_IDENTIFIER;
+};
+(function() {
+var d = document, s = d.createElement('script');
+s.src = 'https://your-shortname.disqus.com/embed.js';
+s.setAttribute('data-timestamp', +new Date());
+(d.head || d.body).appendChild(s);
+})();
+</script>
+```
+</Accordion>
+</AccordionGroup>
+
+### 3. Utterances
+
+**Utterances** is a lightweight comment system using GitHub Issues.
+
+```html
+<script src="https://utteranc.es/client.js"
+        repo="your-username/htb-writeups"
+        issue-term="pathname"
+        theme="github-light"
+        crossorigin="anonymous"
+        async>
+</script>
+```
+
+## Implementation in Holocron
+
+### Adding Comments to Individual Writeup Pages
+
+<Steps>
+<Step title="Create Comment Component">
+Create a reusable comment component that can be embedded in any page:
+
+```mdx
+import { Comments } from '@components/comments'
+
+# Your writeup content here...
+
+## Comments
+
+<Comments system="giscus" />
+```
+</Step>
+
+<Step title="Page-Level Configuration">
+Add comment configuration to your page frontmatter:
+
+```yaml
+---
+title: 'Machine Writeup'
+description: 'Detailed walkthrough of HTB machine'
+icon: 'shield'
+comments: true
+comment-system: giscus
+---
+```
+</Step>
+
+<Step title="Global Configuration">
+Configure comment settings in `holocron.jsonc`:
+
+```json
+{
+  "comments": {
+    "enabled": true,
+    "defaultSystem": "giscus",
+    "giscus": {
+      "repo": "your-username/htb-writeups",
+      "category": "General",
+      "mapping": "pathname"
+    }
+  }
+}
+```
+</Step>
+</Steps>
+
+## Comment Moderation
+
+### Best Practices for HTB Writeups
+
+<AccordionGroup>
+<Accordion title="Content Guidelines">
+- Encourage technical discussions
+- Allow hint sharing (not direct answers)
+- Promote learning and methodology sharing
+- Remove spoilers and direct solutions
+- Foster community learning
+</Accordion>
+
+<Accordion title="Moderation Tools">
+- Set up keyword filters
+- Enable pre-moderation for new users
+- Use GitHub's built-in moderation features
+- Establish community guidelines
+- Regular comment review
+</Accordion>
+</AccordionGroup>
+
+## Security Considerations
+
+<Warning>
+**Comment Security:** Comments can be a vector for XSS and other attacks. Always use trusted comment systems and keep them updated.
+</Warning>
+
+### Security Best Practices
+
+```bash
+# Use HTTPS for all comment systems
+# Implement Content Security Policy (CSP)
+# Regular security updates
+# Input validation and sanitization
+# Rate limiting and spam protection
+```
+
+## Custom Comment System
+
+For advanced users who want complete control:
+
+<Steps>
+<Step title="Database Design">
+```sql
+-- Simple comment table structure
+CREATE TABLE comments (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  page_path VARCHAR(255) NOT NULL,
+  author_name VARCHAR(100),
+  author_email VARCHAR(255),
+  content TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  approved BOOLEAN DEFAULT FALSE
+);
+```
+</Step>
+
+<Step title="Backend API">
+```javascript
+// Simple comment API endpoints
+// POST /api/comments - Submit comment
+// GET /api/comments/:page - Get comments for page
+// PUT /api/comments/:id - Update comment
+// DELETE /api/comments/:id - Delete comment
+```
+</Step>
+
+<Step title="Frontend Integration">
+```javascript
+// Comment submission form
+// Real-time comment loading
+// Spam protection
+// User authentication
+// Admin moderation interface
+```
+</Step>
+</Steps>
+
+## Analytics and Insights
+
+<Check>
+Track comment engagement to understand which writeups generate the most discussion and learning.
+</Check>
+
+### Useful Metrics
+
+- Comments per writeup
+- User engagement rates
+- Most discussed topics
+- Learning outcome feedback
+- Community growth metrics
+
+---
+
+**Recommendation:** Start with Giscus for its simplicity and GitHub integration, then consider other options as your community grows. Always prioritize security and maintain active moderation to foster a positive learning environment.

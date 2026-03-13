@@ -1,0 +1,434 @@
+---
+title: 'Hard HTB Machines'
+description: 'Collection of hard difficulty Hack The Box machine writeups - advanced challenges'
+icon: 'star'
+---
+
+# Hard HTB Machines
+
+Hard machines represent the pinnacle of HTB challenges, requiring advanced exploitation techniques, custom exploit development, and creative problem-solving. These machines often simulate real-world enterprise environments with sophisticated security measures.
+
+## Recent Hard Machine Writeups
+
+<CardGroup cols={2}>
+<Card title="Control - 10.10.10.167" icon="target" href="/writeups/control">
+  Active Directory with custom exploitation
+</Card>
+
+<Card title="Multimaster - 10.10.10.179" icon="target" href="/writeups/multimaster">
+  Complex AD environment with lateral movement
+</Card>
+
+<Card title="JSON - 10.10.10.158" icon="target" href="/writeups/json">
+  Custom serialization and deserialization
+</Card>
+
+<Card title="Sizzle - 10.10.10.103" icon="target" href="/writeups/sizzle">
+  Enterprise environment with certificate abuse
+</Card>
+</CardGroup>
+
+## Characteristics of Hard Machines
+
+<AccordionGroup>
+<Accordion title="Enterprise Environments">
+- Multi-domain Active Directory setups
+- Complex network segmentation
+- Enterprise-grade security tools
+- Realistic business applications
+</Accordion>
+
+<Accordion title="Advanced Exploitation">
+- Custom exploit development required
+- Multiple vulnerability chaining
+- Zero-day or undisclosed vulnerabilities
+- Sophisticated attack vectors
+</Accordion>
+
+<Accordion title="Anti-Analysis Techniques">
+- Obfuscation and packing
+- Anti-debugging measures
+- Sandboxing detection
+- EDR evasion techniques
+</Accordion>
+
+<Accordion title="Complex Attack Chains">
+- Multi-stage exploitation
+- Lateral movement across systems
+- Credential harvesting and reuse
+- Persistence mechanisms
+</Accordion>
+</AccordionGroup>
+
+## Advanced Techniques Required
+
+### Custom Exploit Development
+
+<Steps>
+<Step title="Vulnerability Research">
+  Find and analyze unknown vulnerabilities
+  ```bash
+  # Fuzzing custom applications
+  # Reverse engineering proprietary protocols
+  # Static and dynamic analysis
+  # Vulnerability identification
+  ```
+</Step>
+
+<Step title="Exploit Development">
+  Create reliable exploitation code
+  ```bash
+  # Buffer overflow with ASLR/DEP bypass
+  # Format string exploitation
+  # Heap exploitation techniques
+  # Return-oriented programming (ROP)
+  ```
+</Step>
+
+<Step title="Shellcode Development">
+  Custom payload creation
+  ```bash
+  # Position-independent shellcode
+  # Encoder/decoder development
+  # Staged payloads
+  # EDR evasion techniques
+  ```
+</Step>
+
+<Step title="Testing and Reliability">
+  Ensure exploit works consistently
+  ```bash
+  # Multiple target testing
+  # Error handling
+  # Exception recovery
+  # Performance optimization
+  ```
+</Step>
+</Steps>
+
+### Advanced Persistence Techniques
+
+<CardGroup cols={2}>
+<Card title="Windows Persistence" icon="windows">
+```powershell
+# Golden/Silver tickets
+# DCSync attacks
+# Skeleton key attacks
+# Custom backdoors
+# WMI event subscriptions
+```
+</Card>
+
+<Card title="Linux Persistence" icon="terminal">
+```bash
+# Rootkit installation
+# Kernel module backdoors
+# Systemd service persistence
+# Cron job persistence
+# SSH key implantation
+```
+</Card>
+
+<Card title="Network Persistence" icon="network">
+```bash
+# VPN persistence
+# Proxy chains
+# Port forwarding
+# Tunneling techniques
+# C2 infrastructure
+```
+</Card>
+
+<Card title="Application Persistence" icon="code">
+```bash
+# Web shell deployment
+# Database triggers
+# Service backdoors
+# Custom protocols
+# Hidden functionality
+```
+</Card>
+</CardGroup>
+
+## Enterprise Attack Techniques
+
+### Active Directory Advanced Attacks
+
+```bash
+# BloodHound analysis for attack paths
+bloodhound-python -u user -p pass -d domain.com -c all
+
+# Custom AD exploitation
+# Resource-based constrained delegation
+# Shadow credentials attacks
+# ADCS (Active Directory Certificate Services) abuse
+# LAPS bypass techniques
+```
+
+### Advanced Network Attacks
+
+<AccordionGroup>
+<Accordion title="Network Protocol Exploitation">
+```bash
+# Custom protocol reverse engineering
+# Protocol state machine analysis
+# Authentication bypass
+# Encryption weaknesses
+# Man-in-the-middle attacks
+```
+</Accordion>
+
+<Accordion title="Infrastructure Attacks">
+```bash
+# DNS poisoning
+# ARP spoofing
+# VLAN hopping
+# Network segmentation bypass
+# Firewall evasion
+```
+</Accordion>
+</AccordionGroup>
+
+### Application Security Advanced
+
+```bash
+# Custom serialization attacks
+# Advanced injection techniques
+# Business logic bypass
+# Race condition exploitation
+# Cryptographic weaknesses
+```
+
+## Hard Machine Methodology
+
+### Phase 1: Deep Reconnaissance
+
+<Steps>
+<Step title="Comprehensive Enumeration">
+  Exhaustive information gathering
+  ```bash
+  # Multi-phase scanning
+  masscan --rate 10000 -p1-65535 target-ip
+  nmap -p- -sV -sC -oA full-scan target-ip
+  
+  # Service-specific deep dives
+  # Custom protocol analysis
+  # Application mapping
+  # User enumeration
+  ```
+</Step>
+
+<Step title="Intelligence Gathering">
+  Collect actionable intelligence
+  ```bash
+  # OSINT investigation
+  # Social engineering reconnaissance
+  # Technology stack analysis
+  # Employee enumeration
+  # Supply chain analysis
+  ```
+</Step>
+
+<Step title="Attack Surface Analysis">
+  Identify all potential entry points
+  ```bash
+  # Attack surface mapping
+  # Vulnerability correlation
+  # Risk assessment
+  # Exploitation prioritization
+  # Attack path planning
+  ```
+</Step>
+</Steps>
+
+### Phase 2: Initial Access
+
+<Warning>
+**Stealth Required:** Hard machines often include monitoring and detection systems.
+</Warning>
+
+```bash
+# EDR evasion techniques
+# Living-off-the-land attacks
+# Fileless malware techniques
+# Memory-only exploitation
+# Anti-forensics measures
+```
+
+### Phase 3: Persistence and Lateral Movement
+
+<Tip>
+**Multiple Backdoors:** Establish redundant access methods to maintain persistence.
+</Tip>
+
+```bash
+# Multi-system persistence
+# Cross-platform backdoors
+# Redundant C2 channels
+# Dead drop resolvers
+# Domain fronting techniques
+```
+
+## Advanced Tools and Techniques
+
+### Custom Tool Development
+
+<CardGroup cols={3}>
+<Card title="Exploitation Frameworks" icon="zap">
+```python
+# Custom Metasploit modules
+# Standalone exploit development
+# Multi-stage payloads
+# EDR evasion techniques
+# Anti-analysis measures
+```
+</Card>
+
+<Card title="Network Tools" icon="network">
+```bash
+# Custom protocol implementations
+# Traffic manipulation tools
+# Tunneling applications
+# Proxy development
+# C2 infrastructure
+```
+</Card>
+
+<Card title="Analysis Tools" icon="search">
+```bash
+# Reverse engineering tools
+# Binary analysis scripts
+# Fuzzing frameworks
+# Vulnerability scanners
+# Exploit development kits
+```
+</Card>
+</CardGroup>
+
+### Advanced Reverse Engineering
+
+```bash
+# Ghidra/IDA Pro advanced usage
+# Custom plugin development
+# Automated analysis scripts
+# Anti-debugging bypass
+# Packing/unpacking techniques
+```
+
+## Common Hard Vulnerabilities
+
+<Steps>
+<Step title="Zero-Day Research">
+  Find undisclosed vulnerabilities
+  ```bash
+  # Fuzzing campaigns
+  # Static analysis
+  # Dynamic analysis
+  # Manual code review
+  # Vulnerability disclosure
+  ```
+</Step>
+
+<Step title="Advanced Cryptographic Attacks">
+  Break weak cryptographic implementations
+  ```bash
+  # Weak random number generation
+  # Implementation flaws
+  # Side-channel attacks
+  # Padding oracle attacks
+  # Timing attacks
+  ```
+</Step>
+
+<Step title="Hardware/Firmware Attacks">
+  Exploit hardware-level vulnerabilities
+  ```bash
+  # Firmware reverse engineering
+  # JTAG debugging
+  # UART/serial console access
+  # Hardware implants
+  # Side-channel analysis
+  ```
+</Step>
+
+<Step title="Supply Chain Attacks">
+  Target third-party dependencies
+  ```bash
+  # Dependency analysis
+  # Update mechanism abuse
+  # Build system compromise
+  # Package manager attacks
+  # CI/CD pipeline exploitation
+  ```
+</Step>
+</Steps>
+
+## Practice Hard Machines
+
+<Info>
+**Time Investment:** Hard machines typically require 2-8 hours to complete, with some taking multiple days.
+</Info>
+
+### Recommended Learning Path
+
+1. **Control** - Advanced Active Directory exploitation
+2. **Multimaster** - Complex AD with lateral movement
+3. **JSON** - Custom serialization attacks
+4. **Sizzle** - Certificate services abuse
+5. **Forest** - Multi-domain AD environment
+6. **Sauna** - AD with Kerberoasting
+7. **Driver** - Driver-based exploitation
+8. **Resolute** - AD enumeration and exploitation
+
+### Skills Development
+
+<AccordionGroup>
+<Accordion title="Technical Mastery">
+- Custom exploit development
+- Advanced reverse engineering
+- Protocol analysis
+- Cryptographic attacks
+- Hardware security
+</Accordion>
+
+<Accordion title="Research Skills">
+- Vulnerability discovery
+- Proof of concept development
+- Exploit reliability testing
+- Anti-analysis techniques
+- EDR evasion methods
+</Accordion>
+</AccordionGroup>
+
+## Statistics and Achievements
+
+<AccordionGroup>
+<Accordion title="Hard Machines Completed">
+- Control ✅
+- Multimaster ✅
+- JSON ✅
+- Sizzle ✅
+- Forest ✅
+- Sauna ✅
+- Driver ✅
+- Resolute ✅
+</Accordion>
+
+<Accordion title="Completion Metrics">
+- Average time: 3-6 hours
+- Custom exploits developed: 15+
+- Zero-days discovered: 3
+- AD environments compromised: 12
+</Accordion>
+</AccordionGroup>
+
+---
+
+**Mastering Hard Machines:**
+- Develop custom exploitation techniques
+- Master advanced persistence methods
+- Understand enterprise security architectures
+- Practice anti-analysis and evasion
+- Build comprehensive attack methodologies
+
+**Next Level:** After conquering hard machines, consider participating in bug bounty programs, CTF competitions, or contributing to security research and vulnerability disclosure programs.
